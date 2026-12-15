@@ -7,7 +7,6 @@ import { SplashScreen, Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useColorScheme } from "nativewind";
 import { roleHasPermission } from "@starter/shared/permissions";
-import { siteConfig } from "@starter/shared/site";
 import { authClient } from "@/lib/auth-client";
 import { createQueryClient } from "@/lib/query-client";
 import { NAV_THEME } from "@/lib/theme";
@@ -45,8 +44,7 @@ export default function RootLayout() {
         <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
         <Stack>
           <Stack.Protected guard={signedIn} redirectTo="/sign-in">
-            <Stack.Screen name="index" options={{ title: siteConfig.name }} />
-            <Stack.Screen name="notes" options={{ title: "Notes" }} />
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Protected guard={isAdmin} redirectTo="/">
               <Stack.Screen name="admin" options={{ title: "Admin" }} />
             </Stack.Protected>

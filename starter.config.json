@@ -1,7 +1,7 @@
 {
   "id": "express-expo-postgres",
-  "name": "Express Expo Postgres",
-  "description": "An AI-friendly monorepo with an Express API, an Expo (React Native) mobile app, Drizzle and PostgreSQL.",
+  "name": "CatatDuit",
+  "description": "Catat pengeluaran dan pemasukan dalam tiga ketukan, lengkap dengan rekap bulanan, riwayat, analisis, dan batas belanja.",
   "baseVersion": "0.1.0",
   "framework": "express+expo",
   "database": "postgresql",

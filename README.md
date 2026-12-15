@@ -1,29 +1,25 @@
-# Express Expo Postgres — ngodingpakeai starters
+# CatatDuit — dibangun di atas Starter Mobile (Express + Expo + PostgreSQL)
 
-A monorepo starter with an **Express 5 API** and an **Expo (React Native) mobile app**, sharing one TypeScript contract:
+**CatatDuit** adalah aplikasi pencatat keuangan pribadi: catat pengeluaran dan pemasukan dalam tiga ketukan, lihat rekap bulanan, riwayat, analisis, batas belanja, dan ekspor CSV. Aplikasi ini berjalan di atas monorepo starter dengan **Express 5 API** dan **Expo (React Native) mobile app** yang berbagi satu kontrak TypeScript:
 
-- **API** (`apps/api`): Express 5 + TypeScript, Better Auth (with the Expo plugin), Drizzle ORM, PostgreSQL, simple role-based access, routes → services, structured pino logging, hot restart.
-- **Mobile** (`apps/mobile`): Expo SDK 58 in Expo Go, Expo Router, Better Auth's Expo client (session in SecureStore), TanStack Query custom hooks, NativeWind + React Native Reusables, Lucide icons.
-- **Shared** (`packages/shared`): zod validators, permissions, API types, app identity and deep-link scheme.
+- **API** (`apps/api`): Express 5 + TypeScript, Better Auth (dengan plugin Expo), Drizzle ORM, PostgreSQL, routes → services, structured pino logging, hot restart.
+- **Mobile** (`apps/mobile`): Expo SDK 58 di Expo Go, Expo Router (tabs Catat, Riwayat, Analisis, Pengaturan), Better Auth Expo client (sesi di SecureStore), TanStack Query hooks, NativeWind, Lucide icons, react-native-svg untuk grafik donat.
+- **Shared** (`packages/shared`): validator zod (termasuk kontrak transaksi, ringkasan bulanan, batas belanja, preferensi), tipe API, identitas aplikasi dan deep-link scheme.
 
-It includes working accounts, a blank signed-in home screen, a Notes feature that shows the full path from Express route to React Native screen, an admin screen guarded by roles, project skills, and Context7 configuration.
+Fitur yang sudah berjalan: akun (daftar/masuk/keluar), catat pengeluaran & pemasukan dengan nominal cepat, kategori bawaan berikon & berwarna, tanggal, catatan; rekap bulanan dengan peringatan boncos (≥80% oranye, >100% merah); batas harian & bulanan plus pengingat; riwayat dengan pencarian, filter jenis/kategori/rentang tanggal, edit & hapus dengan konfirmasi; analisis bulanan (perbandingan masuk vs keluar, donut per kategori, tren harian interaktif); ekspor CSV sesuai rentang tanggal. Detail ada di [docs/catatduit.md](docs/catatduit.md).
 
 ## Start here
 
 Install **Node.js 22.12 or newer** and **Docker Desktop**, then start Docker Desktop. Run `corepack enable` once if you don't have pnpm. To open the app you need one of: **Expo Go** on your phone (App Store / Play Store, same Wi-Fi as your computer), Xcode's iOS simulator, or an Android Studio emulator.
 
-Open this project folder in your AI editor and prompt:
-
-> Build a personal reading list with accounts. Set up this project, run it, and let each person manage their own books.
-
-The agent instructions make local setup part of the first app-building prompt, then continue your feature. See [the first-run workflow](docs/local-development.md).
-
-Or run inside this folder:
+Open this project folder in your AI editor and prompt your next change, or run inside this folder:
 
 ```sh
 pnpm run setup
 pnpm dev
 ```
+
+Lihat [docs/catatduit.md](docs/catatduit.md) untuk daftar layar, endpoint, dan model data CatatDuit. Lihat [the first-run workflow](docs/local-development.md) untuk alur setup pertama.
 
 Type `pnpm run setup` and `pnpm run doctor` in full: `pnpm setup` and `pnpm doctor` are pnpm's own built-in commands and do something else.
 
@@ -32,6 +28,10 @@ Type `pnpm run setup` and `pnpm run doctor` in full: `pnpm setup` and `pnpm doct
 Setup installs pinned dependencies, generates a private auth secret, the API origin, and a database password, starts PostgreSQL 17 through `compose.dev.yaml` in Docker, waits for it to be healthy, applies migrations, and checks everything. Values live in the ignored root `.env.local`; repeated setup preserves existing values and database records.
 
 The database is published only on loopback, on a free high port recorded in `.env.local`, with data in a named Docker volume. `pnpm db:down` stops it while keeping data; `pnpm db:up` starts it again.
+
+### Akun demo
+
+Database pengembangan bisa berisi akun demo `demo@catatduit.id` / `rahasia12345` dengan data contoh Desember 2026 (dari seed manual saat pengembangan). Untuk mencoba dari nol, cukup buat akun baru lewat layar **Buat akun** — setiap akun baru otomatis mendapat kategori bawaan dan batas belanja awal (harian Rp150.000, bulanan Rp5.500.000).
 
 ## Already have PostgreSQL?
 
@@ -109,7 +109,7 @@ Tests require Docker even if your app uses a hosted database: they launch a uniq
 
 - Identity and deep-link scheme: `starter.config.json` (shared through `@starter/shared/site`; the app reads it in `apps/mobile/app.config.ts`). Keep `scheme` stable once the app is on devices.
 - Store identifiers: change the `com.ngodingpakeai` prefix in `apps/mobile/app.config.ts` to a reverse domain you own before the first store build.
-- Your first feature: replace the placeholder in `apps/mobile/src/app/index.tsx`. `pnpm run doctor` reminds you until it is gone.
+- Layar aplikasi: `apps/mobile/src/app/(tabs)/` (`index.tsx` Catat, `riwayat.tsx`, `analisis.tsx`, `pengaturan.tsx`); komponen & data keuangan di `apps/mobile/src/features/finance/`.
 - Tables: `apps/api/src/db/schema/` (export from `index.ts`).
 - Roles: `packages/shared/src/permissions.ts`.
 - UI tokens: `apps/mobile/src/global.css` (and `src/lib/theme.ts` for navigation). Add components from `apps/mobile`: `npx @react-native-reusables/cli@latest add dialog`.

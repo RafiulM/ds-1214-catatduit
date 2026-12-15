@@ -40,14 +40,11 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
       if (result.error)
         setError(
           signingUp
-            ? result.error.message ||
-                "We couldn't create your account. Please try again."
-            : "We couldn't sign you in. Check your email and password and try again.",
+            ? result.error.message || "Akun belum bisa dibuat. Coba lagi ya."
+            : "Email atau kata sandi belum cocok. Coba periksa lagi ya.",
         );
     } catch {
-      setError(
-        "We couldn't reach the server. Check your connection and try again.",
-      );
+      setError("Nggak bisa menghubungi server. Periksa koneksi lalu coba lagi.");
     } finally {
       setPending(false);
     }
@@ -66,22 +63,22 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
         keyboardShouldPersistTaps="handled"
       >
         <View className="gap-3">
-          <Text className="text-sm font-medium text-muted-foreground">
-            {signingUp ? "A place to begin" : "Good to see you"}
-          </Text>
-          <Text className="text-3xl font-semibold tracking-tight">
-            {signingUp ? "Create your account" : "Welcome back"}
+          <View className="h-7 flex-row items-center gap-1 self-start rounded-full bg-lime px-3">
+            <Text className="text-xs font-bold text-ink">CatatDuit</Text>
+          </View>
+          <Text className="text-3xl font-bold tracking-tight">
+            {signingUp ? "Buat akun CatatDuit" : "Masuk ke CatatDuit"}
           </Text>
           <Text className="text-base leading-7 text-muted-foreground">
             {signingUp
-              ? "One small step. Then make this app your own."
-              : "Sign in to pick up where you left off."}
+              ? "Satu langkah kecil, lalu catat pengeluaran pertamamu dalam tiga ketukan."
+              : "Masuk untuk lanjut mencatat pengeluaran dan pemasukanmu."}
           </Text>
         </View>
         <View className="gap-5" aria-busy={pending}>
           {signingUp && (
             <View className="gap-2">
-              <Label nativeID="name-label">Name</Label>
+              <Label nativeID="name-label">Nama</Label>
               <Input
                 aria-labelledby="name-label"
                 testID="name"
@@ -89,7 +86,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
                 onChangeText={setName}
                 autoComplete="name"
                 textContentType="name"
-                placeholder="Your name"
+                placeholder="Nama kamu"
                 maxLength={100}
                 editable={!pending}
               />
@@ -106,13 +103,13 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
               autoComplete="email"
               keyboardType="email-address"
               textContentType="emailAddress"
-              placeholder="you@example.com"
+              placeholder="kamu@email.com"
               maxLength={254}
               editable={!pending}
             />
           </View>
           <View className="gap-2">
-            <Label nativeID="password-label">Password</Label>
+            <Label nativeID="password-label">Kata sandi</Label>
             <Input
               aria-labelledby="password-label"
               testID="password"
@@ -133,38 +130,47 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
             />
             {signingUp && (
               <Text className="text-sm text-muted-foreground">
-                Use at least 8 characters.
+                Minimal 8 karakter.
               </Text>
             )}
           </View>
           {error ? (
             <Text
               role="alert"
-              className="rounded-lg border border-destructive/20 bg-destructive/5 p-3 text-sm leading-6 text-destructive"
+              className="rounded-lg border border-destructive/20 bg-destructive-soft p-3 text-sm leading-6 text-destructive"
             >
               {error}
             </Text>
           ) : null}
-          <Button size="lg" onPress={submit} disabled={pending || incomplete}>
+          <Button
+            size="lg"
+            onPress={submit}
+            disabled={pending || incomplete}
+            testID={signingUp ? "submit-sign-up" : "submit-sign-in"}
+          >
             {pending ? (
               <ActivityIndicator className="text-primary-foreground" />
             ) : null}
             <Text>
               {pending
-                ? "Please wait…"
+                ? "Tunggu sebentar…"
                 : signingUp
-                  ? "Create account"
-                  : "Sign in"}
+                  ? "Buat akun"
+                  : "Masuk"}
             </Text>
           </Button>
         </View>
         <View className="flex-row justify-center gap-1">
           <Text className="text-sm text-muted-foreground">
-            {signingUp ? "Already have an account?" : "New here?"}
+            {signingUp ? "Sudah punya akun?" : "Belum punya akun?"}
           </Text>
-          <Link href={signingUp ? "/sign-in" : "/sign-up"} replace>
+          <Link
+            href={signingUp ? "/sign-in" : "/sign-up"}
+            replace
+            testID={signingUp ? "link-sign-in" : "link-sign-up"}
+          >
             <Text className="text-sm font-medium underline">
-              {signingUp ? "Sign in" : "Create an account"}
+              {signingUp ? "Masuk" : "Buat akun"}
             </Text>
           </Link>
         </View>

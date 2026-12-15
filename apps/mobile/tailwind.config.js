@@ -1,6 +1,7 @@
 const { hairlineWidth } = require("nativewind/theme");
 
 // Theme tokens are CSS variables in src/global.css (light and dark).
+// The fixed brand colors mirror the CatatDuit prototype palette.
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: "class",
@@ -25,6 +26,16 @@ module.exports = {
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
+          soft: "hsl(var(--destructive-soft))",
+        },
+        positive: {
+          DEFAULT: "hsl(var(--positive))",
+          soft: "hsl(var(--positive-soft))",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          soft: "hsl(var(--warning-soft))",
+          strong: "hsl(var(--warning-strong))",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",
@@ -42,6 +53,18 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        // Fixed CatatDuit brand colors (same in light and dark mode).
+        brand: {
+          DEFAULT: "#046645",
+          active: "#0F4D38",
+          panel: "#0C5B45",
+          panelBorder: "#26705A",
+          track: "#0A4033",
+          warning: "#FFC857",
+          danger: "#FF8A8A",
+        },
+        lime: "#D0FF64",
+        ink: "#001F1F",
       },
       borderRadius: {
         lg: "var(--radius)",

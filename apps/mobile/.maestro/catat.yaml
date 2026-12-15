@@ -1,0 +1,78 @@
+# Sign up, record an expense in three taps, delete it from the detail sheet,
+# visit the other tabs, and sign out.
+appId: host.exp.Exponent
+---
+- runFlow: subflows/start.yaml
+- tapOn:
+    id: "link-sign-up"
+- tapOn:
+    id: "name"
+- inputText: "Maestro Tester"
+- tapOn:
+    id: "email"
+- inputRandomEmail
+- tapOn:
+    id: "password"
+- inputText: "a-long-password"
+- hideKeyboard
+- tapOn:
+    id: "submit-sign-up"
+- extendedWaitUntil:
+    visible: "Halo, Maestro"
+    timeout: 20000
+- assertVisible: "Rekap bulanan"
+- tapOn:
+    id: "quick-20000"
+- tapOn:
+    id: "category-makan"
+- scrollUntilVisible:
+    element:
+      id: "note"
+- tapOn:
+    id: "note"
+- inputText: "Nasi padang"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "save-transaction"
+- tapOn:
+    id: "save-transaction"
+- extendedWaitUntil:
+    visible: "Pengeluaran Rp20.000 tersimpan."
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Lihat detail Nasi padang"
+- tapOn: "Lihat detail Nasi padang"
+- extendedWaitUntil:
+    visible: "Detail Transaksi"
+    timeout: 10000
+- tapOn:
+    id: "tx-delete"
+- tapOn:
+    id: "delete-confirm"
+- extendedWaitUntil:
+    visible: 'Transaksi "Nasi padang" dihapus.'
+    timeout: 10000
+- tapOn:
+    id: "tab-riwayat"
+- extendedWaitUntil:
+    visible: "Daftar Transaksi"
+    timeout: 10000
+- tapOn:
+    id: "tab-analisis"
+- extendedWaitUntil:
+    visible: "Pengeluaran per Kategori"
+    timeout: 10000
+- tapOn:
+    id: "tab-pengaturan"
+- extendedWaitUntil:
+    visible: "Batas Pengeluaran"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "sign-out"
+- tapOn:
+    id: "sign-out"
+- extendedWaitUntil:
+    visible: "Masuk ke CatatDuit"
+    timeout: 15000

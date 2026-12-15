@@ -9,7 +9,8 @@ appId: host.exp.Exponent
     id: "password"
 - inputText: "wrong-password"
 - hideKeyboard
-- tapOn: "Sign in"
+- tapOn:
+    id: "submit-sign-in"
 - extendedWaitUntil:
-    visible: "We couldn't sign you in. Check your email and password and try again."
+    visible: "Email atau kata sandi belum cocok. Coba periksa lagi ya."
     timeout: 10000

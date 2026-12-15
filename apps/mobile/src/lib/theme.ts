@@ -1,25 +1,35 @@
 import { DarkTheme, DefaultTheme, type Theme } from "expo-router";
 
-// Navigation chrome (headers, screen backgrounds) cannot read CSS variables,
-// so these mirror the tokens in src/global.css. Keep them in sync.
+// Navigation chrome (headers, tab bar) cannot read CSS variables, so these
+// mirror the tokens in src/global.css. Keep them in sync.
 export const THEME = {
   light: {
-    background: "hsl(0 0% 100%)",
-    foreground: "hsl(0 0% 3.9%)",
+    background: "hsl(40 23% 97%)",
+    foreground: "hsl(180 100% 6%)",
     card: "hsl(0 0% 100%)",
-    primary: "hsl(0 0% 9%)",
-    destructive: "hsl(0 84.2% 60.2%)",
-    border: "hsl(0 0% 89.8%)",
-    mutedForeground: "hsl(0 0% 45.1%)",
+    primary: "hsl(160 92% 21%)",
+    primaryForeground: "hsl(121 82% 89%)",
+    positive: "hsl(160 92% 21%)",
+    positiveSoft: "hsl(148 71% 86%)",
+    destructive: "hsl(356 67% 43%)",
+    border: "hsl(36 20% 90%)",
+    mutedForeground: "hsl(180 9% 30%)",
+    lime: "#D0FF64",
+    ink: "#001F1F",
   },
   dark: {
-    background: "hsl(0 0% 3.9%)",
-    foreground: "hsl(0 0% 98%)",
-    card: "hsl(0 0% 3.9%)",
-    primary: "hsl(0 0% 98%)",
-    destructive: "hsl(0 70.9% 59.4%)",
-    border: "hsl(0 0% 14.9%)",
-    mutedForeground: "hsl(0 0% 63.9%)",
+    background: "hsl(160 46% 5%)",
+    foreground: "hsl(147 35% 94%)",
+    card: "hsl(159 40% 8%)",
+    primary: "hsl(157 83% 26%)",
+    primaryForeground: "hsl(121 82% 89%)",
+    positive: "hsl(149 65% 69%)",
+    positiveSoft: "hsl(158 53% 15%)",
+    destructive: "hsl(0 100% 77%)",
+    border: "hsl(157 28% 16%)",
+    mutedForeground: "hsl(155 14% 70%)",
+    lime: "#D0FF64",
+    ink: "#001F1F",
   },
 };
 

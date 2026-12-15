@@ -5,8 +5,9 @@ import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import { ListState } from "@/components/list-state";
 import { useAdminNotes, useDeleteAnyNote } from "@/features/admin/hooks";
-import { dateFormat } from "@/features/notes/components/note-item";
 import { errorMessage } from "@/lib/api/client";
+
+const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium" });
 
 // Reached only when the role allows it (the root layout's guard), and the API
 // re-checks the permission on every request.
