@@ -1,0 +1,31 @@
+{
+  "tokens": [
+    { "name": "--color-warning-strong", "type": "color", "value": "#7A4708" },
+    { "name": "--color-violet-soft", "type": "color", "value": "#E7E7FF" },
+    { "name": "--color-cat-food", "type": "color", "value": "#7A4E00" },
+    { "name": "--color-cat-transport", "type": "color", "value": "#0B5560" },
+    { "name": "--color-cat-shopping", "type": "color", "value": "#6B1F78" },
+    { "name": "--color-cat-bills", "type": "color", "value": "#085A50" },
+    { "name": "--color-cat-fun", "type": "color", "value": "#3D3DB5" },
+    { "name": "--color-cat-bonus", "type": "color", "value": "#445E00" },
+    { "name": "--color-hero-panel", "type": "color", "value": "#0C5B45" },
+    { "name": "--color-hero-panel-border", "type": "color", "value": "#26705A" },
+    { "name": "--color-hero-track", "type": "color", "value": "#0A4033" },
+    { "name": "--color-hero-warning", "type": "color", "value": "#FFC857" },
+    { "name": "--color-hero-danger", "type": "color", "value": "#FF8A8A" },
+
+    { "name": "--weight-extrabold", "type": "fontWeight", "value": "800" },
+    { "name": "--leading-snug", "type": "lineHeight", "value": "1.3" },
+
+    { "name": "--text-2xs", "type": "fontSize", "value": "11px" },
+    { "name": "--text-md", "type": "fontSize", "value": "15px" },
+    { "name": "--text-amount", "type": "fontSize", "value": "34px" },
+
+    { "name": "--radius-xs", "type": "radius", "value": "8px" },
+
+    { "name": "--space-5", "type": "spacing", "value": "20px" },
+    { "name": "--space-7", "type": "spacing", "value": "28px" },
+    { "name": "--space-16", "type": "spacing", "value": "64px" },
+    { "name": "--space-20", "type": "spacing", "value": "80px" }
+  ]
+}

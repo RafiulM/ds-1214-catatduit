@@ -6,7 +6,7 @@
 - **Mobile** (`apps/mobile`): Expo SDK 58 di Expo Go, Expo Router (tabs Catat, Riwayat, Analisis, Pengaturan), Better Auth Expo client (sesi di SecureStore), TanStack Query hooks, NativeWind, Lucide icons, react-native-svg untuk grafik donat.
 - **Shared** (`packages/shared`): validator zod (termasuk kontrak transaksi, ringkasan bulanan, batas belanja, preferensi), tipe API, identitas aplikasi dan deep-link scheme.
 
-Fitur yang sudah berjalan: akun (daftar/masuk/keluar), catat pengeluaran & pemasukan dengan nominal cepat, kategori bawaan berikon & berwarna, tanggal, catatan; rekap bulanan dengan peringatan boncos (≥80% oranye, >100% merah); batas harian & bulanan plus pengingat; riwayat dengan pencarian, filter jenis/kategori/rentang tanggal, edit & hapus dengan konfirmasi; analisis bulanan (perbandingan masuk vs keluar, donut per kategori, tren harian interaktif); ekspor CSV sesuai rentang tanggal. Detail ada di [docs/catatduit.md](docs/catatduit.md).
+Fitur yang sudah berjalan: akun (daftar/masuk/keluar), catat pengeluaran & pemasukan dengan nominal cepat, kategori bawaan berikon & berwarna, tanggal, catatan; rekap bulanan dengan peringatan boncos (≥80% oranye, >100% merah); batas harian & bulanan plus pengingat; riwayat dengan pencarian, filter jenis/kategori/rentang tanggal, edit & hapus dengan konfirmasi; analisis bulanan (perbandingan masuk vs keluar, donut per kategori, tren harian interaktif); ekspor CSV sesuai rentang tanggal. Detail ada di [docs/catatduit.md](docs/catatduit.md), sedangkan PRD dan berkas prototipe desainnya ada di [prototype/](prototype/).
 
 ## Start here
 
